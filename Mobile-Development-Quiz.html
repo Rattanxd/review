@@ -35,6 +35,22 @@ try {
 } catch {}
 function save() { try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {} }
 function hasAnswer(id) { return Number.isInteger(state.answers[id]) && state.answers[id] >= 0 && state.answers[id] < 4; }
+const review = document.createElement('button');
+review.textContent = 'Next incorrect answer';
+$('fresh').before(review);
+let lastMiss = -1;
+review.onclick = () => {
+  const missed = state.ids.map((id, index) => ({id, index}))
+    .filter(({id}) => state.answers[id] !== byId.get(id).key);
+  const target = missed.find(({index}) => index > lastMiss) || missed[0];
+  if (!target) return;
+  lastMiss = target.index;
+  showPage(Math.floor(lastMiss / 10), 'Reviewing question ' + (lastMiss + 1));
+  const card = $('questions').children[lastMiss % 10];
+  card.tabIndex = -1;
+  card.focus({preventScroll:true});
+  card.scrollIntoView({block:'center'});
+};
 function refresh() {
   const answered = state.ids.filter(hasAnswer).length;
   const score = state.ids.filter(id => state.answers[id] === byId.get(id).key).length;
@@ -47,6 +63,7 @@ function refresh() {
   $('next').disabled = state.page === 9;
   $('submit').hidden = state.submitted;
   $('fresh').hidden = !state.submitted;
+  review.hidden = !state.submitted || score === state.ids.length;
 }
 function render() {
   $('questions').replaceChildren();
@@ -115,6 +132,7 @@ $('submit').onclick = () => {
   showPage(0, 'Review your answers on pages 1–10.');
 };
 $('fresh').onclick = () => {
+  lastMiss = -1;
   const previous = new Set(state.ids);
   const available = bank.filter(item => !previous.has(item.id)).map(item => item.id);
   for (let i = 0; i < 100; i++) {
