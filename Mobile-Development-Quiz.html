@@ -4,7 +4,17 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#14263a;font:16px/1.55 system-ui,sans-serif}
 main{max-width:920px;margin:auto;padding:30px 18px 60px}header{margin-bottom:24px}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.1;margin:0 0 12px}p{margin:8px 0}
-section,fieldset{border:1px solid #cbd8e5;border-radius:12px;background:#fff;padding:16px;margin:0 0 16px;min-width:0}legend{font-weight:650;padding:0 5px;overflow-wrap:anywhere}
+section,fieldset{border:1px solid #cbd8e5;border-radius:12px;background:#fff;padding:16px;margin:0 0 16px;min-width:0}
+fieldset{width:100%;overflow-wrap:anywhere}
+/* Keep the question inside the card instead of across its top border. */
+legend{float:left;width:100%;font-weight:650;padding:0;margin-bottom:10px}
+legend + label{clear:both}
+label input{flex:none}
+label span{flex:1;min-width:0}
+@media(max-width:480px){
+  main{padding-inline:10px}
+  fieldset,.toolbar{padding:12px}
+}
 label{display:flex;gap:10px;align-items:baseline;border-radius:7px;padding:8px;margin:3px 0;cursor:pointer;overflow-wrap:anywhere}label:hover{background:#eef6ff}
 button{font:inherit;border:1px solid #22537e;background:white;color:#173f62;border-radius:8px;padding:7px 13px;cursor:pointer}button.primary{background:#164875;color:white}button:disabled{opacity:.45;cursor:default}
 nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.toolbar{position:sticky;top:0;z-index:1;box-shadow:0 4px 12px #14263a14}progress{width:100%;height:12px}.correct{background:#e1f5e8}.incorrect{background:#fce9e7}.muted{color:#43596e;font-size:.9rem}output{display:block;font-weight:650}button:focus-visible,input:focus-visible{outline:3px solid #1f7cc3;outline-offset:3px}
