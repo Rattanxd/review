@@ -37,8 +37,10 @@ function save() { try { localStorage.setItem(storageKey, JSON.stringify(state));
 function hasAnswer(id) { return Number.isInteger(state.answers[id]) && state.answers[id] >= 0 && state.answers[id] < 4; }
 function refresh() {
   const answered = state.ids.filter(hasAnswer).length;
-  const score = state.submitted ? state.ids.filter(id => state.answers[id] === byId.get(id).key).length : 0;
-  $('status').textContent = state.submitted ? 'Score: ' + score + ' / 100' : answered + ' / 100 answered';
+  const score = state.ids.filter(id => state.answers[id] === byId.get(id).key).length;
+  $('status').textContent = state.submitted
+    ? 'Score: ' + score + ' / 100'
+    : answered + ' / 100 answered | ' + score + ' correct | ' + (answered - score) + ' incorrect';
   $('progress').value = answered;
   $('page').textContent = 'Page ' + (state.page + 1) + ' of 10';
   $('prev').disabled = state.page === 0;
